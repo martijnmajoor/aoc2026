@@ -18,12 +18,8 @@ Intall CodeLLDB for VSCode:
 
 ## Running
 
-`cargo run` to run all solutions
-
 `cargo run --lib day0` to run specific solution
 
 ## Testing
-
-`cargo test` to run all tests
 
 `cargo test --lib day0` to run specific test
