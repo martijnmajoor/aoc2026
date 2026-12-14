@@ -2,10 +2,15 @@ use std::collections::HashMap;
 
 fn main() -> std::io::Result<()> {
     println!("part one: {:?}", shovel("src/bin/day7/input.txt").expect("input should yield SHOVEL position"));
+    println!("part two: {:?}", find("X", "src/bin/day7/input.txt").expect("input should yield X position"));
     Ok(())
 }
 
 fn shovel(path: &str) -> std::io::Result<(i32,i32)> {
+    find("SHOVEL", path)
+}
+
+fn find(key: &str, path: &str) -> std::io::Result<(i32,i32)> {
     let mut pos = HashMap::new();
     let input = std::fs::read_to_string(path)?;
 
@@ -21,9 +26,10 @@ fn shovel(path: &str) -> std::io::Result<(i32,i32)> {
     }
 
     loop {
-        if pos.contains_key("SHOVEL") {
+        if pos.contains_key(key) {
             break;
         }
+        
         for near in input.lines().filter(|l| l.contains(" from ")) {
             let instr:Vec<&str> = near.split(" ").collect();
             let Some(coords) = pos.get_key_value(instr[4]) else {
@@ -52,7 +58,7 @@ fn shovel(path: &str) -> std::io::Result<(i32,i32)> {
         }
     }
 
-    Ok(*pos.get("SHOVEL").expect("collection should contain SHOVEL at this point"))
+    Ok(*pos.get(key).expect("collection should contain SHOVEL at this point"))
 }
 
 #[test]
